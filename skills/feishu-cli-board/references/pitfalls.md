@@ -1,5 +1,7 @@
 # 飞书画板三大致命陷阱
 
+> 临时文件目录：`~/Documents/agent-work/feishu/`（先执行 `mkdir -p ~/Documents/agent-work/feishu`）。不要把中间文件写到系统临时目录。
+
 这是从实战中沉淀的"血泪教训"，每个陷阱都让一张完整复杂的画板渲染失败过。把节点上传成功 ≠ 画板呈现正确，下面三个陷阱是导致"实际渲染和预期不符"的最常见根因。
 
 如果你在做 SVG → 原生节点（路径 C）或 Mermaid 本地引擎（路径 B），**所有这三个陷阱都会踩到**——`scripts/svg_to_board.py` 已经把这三个修复内置成 5 步管道，能用一键脚本就别手写。
@@ -231,7 +233,7 @@ def parse_json_loose(stdout):
 ### Step 5：拉缩略图人工目检
 
 ```bash
-./feishu-cli board image <board_id> /tmp/check.png
+./feishu-cli board image <board_id> ~/Documents/agent-work/feishu/check.png
 ```
 
 注意：**缩略图也有渲染上限**。如果上面 1-4 都正常但缩略图缺东西，可能是飞书缩略图服务的限制——直接进飞书画板编辑器看真实渲染。

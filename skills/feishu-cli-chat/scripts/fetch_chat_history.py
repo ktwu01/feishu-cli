@@ -18,7 +18,7 @@
 
     # 自定义输出目录、关闭线程展开、显式 user token、自定义 cli 路径
     python fetch_chat_history.py oc_xxx --since 24h \
-        --output-dir /tmp/my_chat \
+        --output-dir ~/Documents/agent-work/feishu/my_chat \
         --no-thread \
         --user-access-token u-xxx \
         --cli /path/to/feishu-cli
@@ -466,7 +466,7 @@ def main() -> int:
     p.add_argument("--since", help="时间窗口，例如 24h / 7d / 30m。与 --start/--end 互斥")
     p.add_argument("--start", help="起始时间 ISO8601（如 2026-05-21T00:00:00），与 --since 互斥")
     p.add_argument("--end", help="结束时间 ISO8601，默认 now")
-    p.add_argument("--output-dir", default="/tmp/lark_chat", help="输出目录，默认 /tmp/lark_chat")
+    p.add_argument("--output-dir", default=os.path.expanduser("~/Documents/agent-work/feishu/lark_chat"), help="输出目录，默认 ~/Documents/agent-work/feishu/lark_chat")
     p.add_argument("--no-thread", action="store_true", help="不展开话题回复")
     p.add_argument("--no-name-resolve", action="store_true", help="不调用 user info 反解名字（mentions 兜底仍生效）")
     p.add_argument("--bot-name", default="Bot", help="bot app_id 的展示名字，默认 Bot")

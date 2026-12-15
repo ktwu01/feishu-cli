@@ -16,6 +16,8 @@ allowed-tools: Bash(feishu-cli auth:*), Bash(feishu-cli msg:*), Bash(feishu-cli 
 
 # 飞书会话浏览与管理
 
+> 临时文件目录：`~/Documents/agent-work/feishu/`（先执行 `mkdir -p ~/Documents/agent-work/feishu`）。不要把中间文件写到系统临时目录。
+
 本技能处理"读聊天记录 / 管群 / 消息互动"。发送新消息走 `feishu-cli-msg`；构造卡片走 `feishu-cli-card`。
 
 ## 选哪条路径
@@ -58,14 +60,14 @@ python3 skills/feishu-cli-chat/scripts/fetch_chat_history.py oc_xxxxxxxx --since
 # 自定义时间窗 / 输出目录 / Bot 显示名
 python3 skills/feishu-cli-chat/scripts/fetch_chat_history.py oc_xxxxxxxx \
     --start 2026-05-20T00:00:00 --end 2026-05-22T00:00:00 \
-    --output-dir /tmp/my_chat \
+    --output-dir ~/Documents/agent-work/feishu/my_chat \
     --bot-name "你的 Bot 显示名"
 
 # 不展开线程（更快，但话题群会丢回复）
 python3 skills/feishu-cli-chat/scripts/fetch_chat_history.py oc_xxx --since 24h --no-thread
 ```
 
-输出 4 个文件到 `--output-dir`（默认 `/tmp/lark_chat/`）：
+输出 4 个文件到 `--output-dir`（默认 `~/Documents/agent-work/feishu/lark_chat/`）：
 
 | 文件 | 内容 |
 |---|---|

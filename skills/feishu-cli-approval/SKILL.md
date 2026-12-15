@@ -13,6 +13,8 @@ allowed-tools: Bash(feishu-cli approval:*), Bash(feishu-cli auth:*), Read, Write
 
 # 飞书审批技能（查询 + 写入）
 
+> 临时文件目录：`~/Documents/agent-work/feishu/`（先执行 `mkdir -p ~/Documents/agent-work/feishu`）。不要把中间文件写到系统临时目录。
+
 通过 feishu-cli 完成审批全生命周期：查询审批定义 / 审批实例 / 待办任务，发起 / 撤回 / 抄送审批实例，通过 / 拒绝 / 转交审批任务。
 
 > **feishu-cli**：如尚未安装，请前往 [riba2534/feishu-cli](https://github.com/riba2534/feishu-cli) 获取安装方式。
@@ -166,7 +168,7 @@ feishu-cli auth login --scope "approval:task:read approval:task:write approval:i
 feishu-cli approval get 7AB12C... --output raw-json | jq '.form'
 
 # 3. 准备 form.json
-cat > /tmp/form.json <<'EOF'
+cat > ~/Documents/agent-work/feishu/form.json <<'EOF'
 [
   {"id": "widget_1", "type": "input",  "value": "差旅报销"},
   {"id": "widget_2", "type": "number", "value": 1500}
@@ -177,7 +179,7 @@ EOF
 feishu-cli approval instance create \
   --approval-code 7AB12C... \
   --user-id ou_self \
-  --form-file /tmp/form.json
+  --form-file ~/Documents/agent-work/feishu/form.json
 # → 输出：审批实例已创建  instance_code: 8XY99Z...
 
 # 5. 节点审批人通过任务（先在节点审批人电脑/账号上 auth login）

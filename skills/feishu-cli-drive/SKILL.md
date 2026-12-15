@@ -20,6 +20,8 @@ allowed-tools: Bash(feishu-cli drive:*), Bash(feishu-cli auth:*), Read
 
 # 飞书云盘增强（Drive）
 
+> 临时文件目录：`~/Documents/agent-work/feishu/`（先执行 `mkdir -p ~/Documents/agent-work/feishu`）。不要把中间文件写到系统临时目录。
+
 `drive` 命令组提供与老 `file` / `media` / `comment add` 命令**并存**的增强能力：
 分块上传、markdown 快捷导出、异步任务 resume、富文本评论、wiki 链接解析。
 
@@ -55,8 +57,8 @@ feishu-cli drive apply-permission --token <url> --perm view --dry-run    # 预�
 
 ```bash
 # 上传（>20MB 自动走 3 段式分块 upload_prepare/upload_part/upload_finish）
-feishu-cli drive upload --file /tmp/report.pdf
-feishu-cli drive upload --file /tmp/big.zip --folder-token fldxxx --name "年度报告.zip"
+feishu-cli drive upload --file ~/Documents/agent-work/feishu/report.pdf
+feishu-cli drive upload --file ~/Documents/agent-work/feishu/big.zip --folder-token fldxxx --name "年度报告.zip"
 
 # 下载（流式 + 路径校验 + --overwrite + --timeout，大文件自动 Range 分片兜底）
 feishu-cli drive download --file-token boxcnxxxx --output ./report.pdf

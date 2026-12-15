@@ -22,6 +22,8 @@ allowed-tools: Bash(feishu-cli board:*), Bash(feishu-cli doc:*), Bash(feishu-cli
 
 # 飞书画板 · 5 路径画图指南
 
+> 临时文件目录：`~/Documents/agent-work/feishu/`（先执行 `mkdir -p ~/Documents/agent-work/feishu`）。不要把中间文件写到系统临时目录。
+
 ## 前置条件
 
 - **feishu-cli**：未装就到 [riba2534/feishu-cli](https://github.com/riba2534/feishu-cli) 装
@@ -204,7 +206,7 @@ DOC_ID=$(feishu-cli doc create --title "微服务架构" -o json | jq -r .docume
 BOARD_ID=$(feishu-cli doc add-board $DOC_ID -o json | jq -r .whiteboard_id)
 
 # 2. 写 shapes.json（先形状）
-cat > /tmp/shapes.json << 'EOF'
+cat > ~/Documents/agent-work/feishu/shapes.json << 'EOF'
 [
   {"type":"composite_shape","x":100,"y":100,"width":160,"height":40,"z_index":10,
    "composite_shape":{"type":"round_rect"},
@@ -216,11 +218,11 @@ cat > /tmp/shapes.json << 'EOF'
    "style":{"fill_color":"#FFFFFF","fill_opacity":100,"border_style":"solid","border_color":"#509863","border_width":"medium","border_opacity":100}}
 ]
 EOF
-feishu-cli board create-notes $BOARD_ID /tmp/shapes.json -o json
+feishu-cli board create-notes $BOARD_ID ~/Documents/agent-work/feishu/shapes.json -o json
 # → {"node_ids":["o1:1","o1:2"]}
 
 # 3. 写 connectors.json（再连线，引用上面的 node_ids）
-cat > /tmp/connectors.json << 'EOF'
+cat > ~/Documents/agent-work/feishu/connectors.json << 'EOF'
 [
   {"type":"connector","width":1,"height":1,"z_index":50,
    "connector":{"shape":"polyline",
@@ -229,7 +231,7 @@ cat > /tmp/connectors.json << 'EOF'
    "style":{"border_color":"#BBBFC4","border_opacity":100,"border_style":"solid","border_width":"narrow"}}
 ]
 EOF
-feishu-cli board create-notes $BOARD_ID /tmp/connectors.json -o json
+feishu-cli board create-notes $BOARD_ID ~/Documents/agent-work/feishu/connectors.json -o json
 ```
 
 ### 参考资料
@@ -327,7 +329,7 @@ feishu-cli board create-notes $BOARD_ID /tmp/connectors.json -o json
 
 落板后逐项检查：
 
-- [ ] 缩略图主元素都在：`feishu-cli board image <id> /tmp/check.png`
+- [ ] 缩略图主元素都在：`feishu-cli board image <id> ~/Documents/agent-work/feishu/check.png`
 - [ ] 节点数对：`feishu-cli board nodes <id> | jq '.data.nodes | length'`
 - [ ] z_index 最小是大背景：见 `references/pitfalls.md` 通用诊断 Step 2
 - [ ] viewBox 无溢出：`max(x+w) ≤ viewBox_w`

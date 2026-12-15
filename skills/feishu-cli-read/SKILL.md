@@ -4,7 +4,7 @@ description: >-
   只读操作，不修改文档内容。读取飞书云文档、知识库内容或电子表格，分析文档结构。
   支持普通 docx、普通 sheet、知识库 docx 和知识库 sheet。当用户请求"查看"、"阅读"、"分析"、"读取"、
   "打开"、"read"、"view" 飞书文档、知识库或电子表格时使用。支持通过文档 ID、知识库 Token 或 URL 读取。
-  Markdown 仅作为分析中间态存放在 /tmp（不主动落地为用户文件）；如需主动导出到本地路径请用 feishu-cli-export，
+  Markdown 仅作为分析中间态存放在 ~/Documents/agent-work/feishu/（不主动落地为用户文件）；如需主动导出到本地路径请用 feishu-cli-export，
   写入请用 feishu-cli-write。
 argument-hint: <document_id|node_token|spreadsheet_token|url>
 user-invocable: true
@@ -12,6 +12,8 @@ allowed-tools: Bash(feishu-cli doc:*), Bash(feishu-cli wiki:*), Bash(feishu-cli 
 ---
 
 # 飞书文档阅读技能
+
+> 临时文件目录：`~/Documents/agent-work/feishu/`（先执行 `mkdir -p ~/Documents/agent-work/feishu`）。不要把中间文件写到系统临时目录。
 
 从飞书云文档、电子表格或知识库读取内容，转换为 Markdown 格式后进行分析和展示。普通电子表格使用 `sheet export --format markdown`，知识库 sheet 使用 `wiki export`。
 
@@ -24,14 +26,14 @@ allowed-tools: Bash(feishu-cli doc:*), Bash(feishu-cli wiki:*), Bash(feishu-cli 
 
 ## 核心概念
 
-**Markdown 作为中间态**：本地文档与飞书云文档之间通过 Markdown 格式进行转换，中间文件存储在 `/tmp` 目录中。
+**Markdown 作为中间态**：本地文档与飞书云文档之间通过 Markdown 格式进行转换，中间文件存储在 `~/Documents/agent-work/feishu/` 目录中。
 
 ## 使用方法
 
 ```bash
-feishu-cli doc export <document_id> --output /tmp/feishu_doc.md --download-images --assets-dir /tmp/feishu_assets
-feishu-cli wiki export <node_token_or_url> --output /tmp/feishu_wiki.md --download-images --assets-dir /tmp/feishu_assets
-feishu-cli sheet export <spreadsheet_token_or_url> --format markdown --output /tmp/feishu_sheet.md
+feishu-cli doc export <document_id> --output ~/Documents/agent-work/feishu/feishu_doc.md --download-images --assets-dir ~/Documents/agent-work/feishu/feishu_assets
+feishu-cli wiki export <node_token_or_url> --output ~/Documents/agent-work/feishu/feishu_wiki.md --download-images --assets-dir ~/Documents/agent-work/feishu/feishu_assets
+feishu-cli sheet export <spreadsheet_token_or_url> --format markdown --output ~/Documents/agent-work/feishu/feishu_sheet.md
 ```
 
 ## 获取文档元信息（doc get）
@@ -79,7 +81,7 @@ feishu-cli doc blocks ABC123def456
 feishu-cli doc blocks ABC123def456 --all -o json
 
 # 拿 API 原始响应（含未识别块类型的 raw 字段）
-feishu-cli doc blocks ABC123def456 --all --raw > /tmp/blocks_raw.json
+feishu-cli doc blocks ABC123def456 --all --raw > ~/Documents/agent-work/feishu/blocks_raw.json
 ```
 
 ## 知识库读类（wiki get / nodes / spaces）
@@ -125,7 +127,7 @@ feishu-cli wiki get https://xxx.feishu.cn/wiki/Ad8Iw0oz3iSp4kkIi7QctVhin3e
 feishu-cli wiki nodes 7012345678901234567 --parent Ad8Iw0oz3iSp4kkIi7QctVhin3e
 
 # 4. 找到目标后用 wiki export 读内容
-feishu-cli wiki export <child_node_token> -o /tmp/child.md
+feishu-cli wiki export <child_node_token> -o ~/Documents/agent-work/feishu/child.md
 ```
 
 ## 电子表格读类（sheet read / list-sheets）
@@ -182,7 +184,7 @@ feishu-cli sheet read shtcnxxxxxx "Sheet1!A1:B20" --value-render Formula
    **普通文档**:
 
    ```bash
-   feishu-cli doc export <document_id> --output /tmp/feishu_doc.md --download-images --assets-dir /tmp/feishu_assets
+   feishu-cli doc export <document_id> --output ~/Documents/agent-work/feishu/feishu_doc.md --download-images --assets-dir ~/Documents/agent-work/feishu/feishu_assets
    ```
 
    文档内嵌电子表格块默认会自动展开为 Markdown 表格，便于直接阅读和分析；如果要保留 `<sheet .../>` 标签用于 roundtrip，追加 `--expand-sheets=false`。
@@ -208,13 +210,13 @@ feishu-cli sheet read shtcnxxxxxx "Sheet1!A1:B20" --value-render Formula
    **知识库文档**:
 
    ```bash
-   feishu-cli wiki export <node_token> --output /tmp/feishu_wiki.md --download-images --assets-dir /tmp/feishu_assets
+   feishu-cli wiki export <node_token> --output ~/Documents/agent-work/feishu/feishu_wiki.md --download-images --assets-dir ~/Documents/agent-work/feishu/feishu_assets
    ```
 
    **普通电子表格**:
 
    ```bash
-   feishu-cli sheet export <spreadsheet_token> --format markdown --output /tmp/feishu_sheet.md
+   feishu-cli sheet export <spreadsheet_token> --format markdown --output ~/Documents/agent-work/feishu/feishu_sheet.md
    ```
 
    不指定 `--sheet-id` 时会读取所有可见工作表；只看单个工作表时加 `--sheet-id <sheet_id>`。
@@ -242,11 +244,11 @@ feishu-cli sheet read shtcnxxxxxx "Sheet1!A1:B20" --value-render Formula
 
    ```bash
    # 列出下载的图片
-   ls /tmp/feishu_assets/
+   ls ~/Documents/agent-work/feishu/feishu_assets/
 
    # 使用 Read 工具查看图片
-   # Read /tmp/feishu_assets/image_1.png
-   # Read /tmp/feishu_assets/image_2.png
+   # Read ~/Documents/agent-work/feishu/feishu_assets/image_1.png
+   # Read ~/Documents/agent-work/feishu/feishu_assets/image_2.png
    ```
 
 5. **报告结果**
@@ -279,15 +281,15 @@ feishu-cli sheet read shtcnxxxxxx "Sheet1!A1:B20" --value-render Formula
 
 ```bash
 # 读取普通文档
-feishu-cli doc export <document_id> --output /tmp/feishu_doc.md --download-images --assets-dir /tmp/feishu_assets
-feishu-cli doc export https://xxx.feishu.cn/docx/<document_id> --output /tmp/feishu_doc.md
+feishu-cli doc export <document_id> --output ~/Documents/agent-work/feishu/feishu_doc.md --download-images --assets-dir ~/Documents/agent-work/feishu/feishu_assets
+feishu-cli doc export https://xxx.feishu.cn/docx/<document_id> --output ~/Documents/agent-work/feishu/feishu_doc.md
 
 # 读取知识库文档
-feishu-cli wiki export <node_token> --output /tmp/feishu_wiki.md --download-images --assets-dir /tmp/feishu_assets
-feishu-cli wiki export https://xxx.feishu.cn/wiki/<node_token> --output /tmp/feishu_wiki.md
+feishu-cli wiki export <node_token> --output ~/Documents/agent-work/feishu/feishu_wiki.md --download-images --assets-dir ~/Documents/agent-work/feishu/feishu_assets
+feishu-cli wiki export https://xxx.feishu.cn/wiki/<node_token> --output ~/Documents/agent-work/feishu/feishu_wiki.md
 
 # 读取普通电子表格为 Markdown
-feishu-cli sheet export <spreadsheet_token> --format markdown -o /tmp/feishu_sheet.md
+feishu-cli sheet export <spreadsheet_token> --format markdown -o ~/Documents/agent-work/feishu/feishu_sheet.md
 ```
 
 ## 导出格式说明
@@ -335,7 +337,7 @@ feishu-cli wiki nodes <space_id> --parent <node_token>
 
 ```bash
 # 步骤 1：尝试导出文档
-feishu-cli wiki export <node_token> -o /tmp/doc.md
+feishu-cli wiki export <node_token> -o ~/Documents/agent-work/feishu/doc.md
 
 # 步骤 2：检查内容
 # 如果显示 "[Wiki 目录...]"，说明是目录节点
@@ -348,8 +350,8 @@ feishu-cli wiki get <node_token>
 feishu-cli wiki nodes <space_id> --parent <node_token>
 
 # 步骤 5：逐个导出子节点
-feishu-cli wiki export <child_node_token_1> -o /tmp/child1.md
-feishu-cli wiki export <child_node_token_2> -o /tmp/child2.md
+feishu-cli wiki export <child_node_token_1> -o ~/Documents/agent-work/feishu/child1.md
+feishu-cli wiki export <child_node_token_2> -o ~/Documents/agent-work/feishu/child2.md
 ```
 
 ## 错误处理与边界情况

@@ -1,5 +1,7 @@
 # 画板节点 API 详细参考
 
+> 临时文件目录：`~/Documents/agent-work/feishu/`（先执行 `mkdir -p ~/Documents/agent-work/feishu`）。不要把中间文件写到系统临时目录。
+
 通过 `board create-notes` 命令或直接调用节点 API，在飞书画板上批量创建形状、文本、连接线等元素。
 
 ## API 概览
@@ -231,7 +233,7 @@ output.save("avatar_circle.png")
 feishu-cli board nodes <original_board_id> > original.json
 
 # 2. 下载原始图片
-feishu-cli media download <old_token> -o /tmp/images/<old_token>.png
+feishu-cli media download <old_token> -o ~/Documents/agent-work/feishu/images/<old_token>.png
 
 # 3. 预处理为圆形（如果原图是圆形头像）
 

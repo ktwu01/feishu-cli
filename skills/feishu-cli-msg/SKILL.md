@@ -19,6 +19,8 @@ allowed-tools: Bash(feishu-cli msg:*), Bash(feishu-cli media:*), Bash(feishu-cli
 
 # 飞书消息发送技能
 
+> 临时文件目录：`~/Documents/agent-work/feishu/`（先执行 `mkdir -p ~/Documents/agent-work/feishu`）。不要把中间文件写到系统临时目录。
+
 通过 feishu-cli 发送飞书消息、回复、转发、合并转发、加急和下载消息资源。
 
 > **feishu-cli**：如尚未安装，请前往 [riba2534/feishu-cli](https://github.com/riba2534/feishu-cli) 获取安装方式。
@@ -182,7 +184,7 @@ feishu-cli msg send --receive-id-type chat_id --receive-id oc_xxx \
 推荐使用 `md` 标签承载 Markdown，一个 `md` 标签独占一个段落：
 
 ```bash
-cat > /tmp/msg.json << 'EOF'
+cat > ~/Documents/agent-work/feishu/msg.json << 'EOF'
 {
   "zh_cn": {
     "title": "项目进展通知",
@@ -198,7 +200,7 @@ feishu-cli msg send \
   --receive-id-type email \
   --receive-id user@example.com \
   --msg-type post \
-  --content-file /tmp/msg.json
+  --content-file ~/Documents/agent-work/feishu/msg.json
 ```
 
 post 支持的 tag 类型：
@@ -234,7 +236,7 @@ feishu-cli msg send --receive-id-type email --receive-id user@example.com \
 
 # interactive 卡片内嵌本地图同理
 feishu-cli msg send --receive-id-type chat_id --receive-id oc_xxx \
-  --msg-type interactive --content-file /tmp/card.json --upload-images
+  --msg-type interactive --content-file ~/Documents/agent-work/feishu/card.json --upload-images
 ```
 
 > 不需要预先调 `feishu-cli media upload`：本标志已包装了"上传 + 替换 + 发送"的全流程。需要把图片当作独立 `image` 消息发送，请直接用 `--image <path>` 快捷方式。
@@ -246,7 +248,7 @@ feishu-cli msg send --receive-id-type chat_id --receive-id oc_xxx \
 **方式一：完整 Card JSON（仅发送；复杂卡片先用 feishu-cli-card 生成）**
 
 ```bash
-cat > /tmp/card.json << 'EOF'
+cat > ~/Documents/agent-work/feishu/card.json << 'EOF'
 {
   "schema": "2.0",
   "header": {
@@ -266,13 +268,13 @@ feishu-cli msg send \
   --receive-id-type email \
   --receive-id user@example.com \
   --msg-type interactive \
-  --content-file /tmp/card.json
+  --content-file ~/Documents/agent-work/feishu/card.json
 ```
 
 **方式二：template_id**
 
 ```bash
-cat > /tmp/card.json << 'EOF'
+cat > ~/Documents/agent-work/feishu/card.json << 'EOF'
 {
   "type": "template",
   "data": {
@@ -286,7 +288,7 @@ feishu-cli msg send \
   --receive-id-type email \
   --receive-id user@example.com \
   --msg-type interactive \
-  --content-file /tmp/card.json
+  --content-file ~/Documents/agent-work/feishu/card.json
 ```
 
 **方式三：card_id**
@@ -360,16 +362,16 @@ feishu-cli msg send \
 
 ```bash
 # 下载消息中的图片
-feishu-cli msg resource-download <message_id> <file_key> --type image -o /tmp/photo.png
+feishu-cli msg resource-download <message_id> <file_key> --type image -o ~/Documents/agent-work/feishu/photo.png
 
 # 下载消息中的文件
-feishu-cli msg resource-download <message_id> <file_key> --type file -o /tmp/attachment.pdf
+feishu-cli msg resource-download <message_id> <file_key> --type file -o ~/Documents/agent-work/feishu/attachment.pdf
 
 # Bot 不可见但当前用户可见的历史消息资源，可显式用 User Token
-feishu-cli msg resource-download <message_id> <file_key> --type file --user-access-token u-xxx -o /tmp/attachment.pdf
+feishu-cli msg resource-download <message_id> <file_key> --type file --user-access-token u-xxx -o ~/Documents/agent-work/feishu/attachment.pdf
 
 # 下载大文件时指定超时时间
-feishu-cli msg resource-download <message_id> <file_key> --type file --user-access-token u-xxx -o /tmp/large.bin --timeout 30m
+feishu-cli msg resource-download <message_id> <file_key> --type file --user-access-token u-xxx -o ~/Documents/agent-work/feishu/large.bin --timeout 30m
 ```
 
 | 参数 | 说明 | 默认值 |

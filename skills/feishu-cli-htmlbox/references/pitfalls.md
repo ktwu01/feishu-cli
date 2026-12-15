@@ -1,5 +1,7 @@
 # 妙笔BOX 实战踩坑与排障
 
+> 临时文件目录：`~/Documents/agent-work/feishu/`（先执行 `mkdir -p ~/Documents/agent-work/feishu`）。不要把中间文件写到系统临时目录。
+
 本文件汇总**真实创建一篇 47 张图的 ECharts / Three.js / Canvas 能力演示文档**过程中踩出来的坑，按类型归纳。
 和 `gallery.md` / `geo-3d.md`（给配方）、`mechanism.md`（讲机制）互补——这里讲**画图时实际会摔哪些跟头、怎么爬起来**。
 
@@ -52,10 +54,10 @@
 
 `agent-browser` 自动化验证片段（落库前自测都靠它）：
 ```bash
-agent-browser open "file:///tmp/widget.html"; sleep 3
+agent-browser open "file://~/Documents/agent-work/feishu/widget.html"; sleep 3
 agent-browser eval 'document.querySelectorAll("#chart canvas").length'   # 应 > 0
 agent-browser console            # 看有没有报错
-agent-browser screenshot /tmp/widget.png   # 截图肉眼确认
+agent-browser screenshot ~/Documents/agent-work/feishu/widget.png   # 截图肉眼确认
 ```
 
 ---

@@ -16,6 +16,8 @@ allowed-tools: Bash(feishu-cli doc:*), Bash(feishu-cli perm:*), Bash(feishu-cli 
 
 # 在飞书文档里画会动的图（妙笔BOX）
 
+> 临时文件目录：`~/Documents/agent-work/feishu/`（先执行 `mkdir -p ~/Documents/agent-work/feishu`）。不要把中间文件写到系统临时目录。
+
 你拿到「在飞书文档里画一个 X 图 / 做个能动的可视化 / 做数据大屏」这类任务时用本技能。
 妙笔BOX 是飞书文档里**唯一能真实执行 CSS/JS 的载体**（iframe 沙箱），所以一切动画、ECharts、Three.js、Canvas
 都能动。流程就三件事：**照配方写一页自包含 HTML → 本地浏览器验证它真渲染 → 用 `doc htmlbox` 落库**。
@@ -61,14 +63,14 @@ allowed-tools: Bash(feishu-cli doc:*), Bash(feishu-cli perm:*), Bash(feishu-cli 
 
 ## 绘制工作流（每张图都照做）
 
-1. **照配方写一页自包含 HTML 到 `/tmp/x.html`**。从 `gallery.md` / `geo-3d.md` 取对应骨架 + 配方；统一深色背景、容器固定高度（如 `#chart{height:360px}`）、`width:100%`、监听 `resize` 调 `chart.resize()`。
+1. **照配方写一页自包含 HTML 到 `~/Documents/agent-work/feishu/x.html`**。从 `gallery.md` / `geo-3d.md` 取对应骨架 + 配方；统一深色背景、容器固定高度（如 `#chart{height:360px}`）、`width:100%`、监听 `resize` 调 `chart.resize()`。
 2. **本地浏览器验证它真渲染、真在动——这步不能跳**。iframe 里任何顶层 JS 错误会让整张图**白屏且不报错**（未捕获异常走 pageerror、不进 console），光读代码看不出来。直接跑封装好的验证脚本——它用全新浏览器 session 打开页面、抓 page error / console、数 canvas/svg 节点、截图，并据此给通过/未过判定：
    ```bash
-   scripts/verify.sh /tmp/x.html        # 地图/CDN 重的加等待秒数：scripts/verify.sh /tmp/x.html 5
+   scripts/verify.sh ~/Documents/agent-work/feishu/x.html        # 地图/CDN 重的加等待秒数：scripts/verify.sh ~/Documents/agent-work/feishu/x.html 5
    ```
    退出码 0 才算初步通过；但「画对没画对、在不在动」机器判不了，**务必再肉眼看它打印的那张截图**。排查白屏见 `references/pitfalls.md`。
-3. **落库**：`feishu-cli doc htmlbox create <doc_id> --html-file /tmp/x.html`。
-4. **改图**：`feishu-cli doc htmlbox update <doc_id> <block_id> --html-file /tmp/x2.html`（block_id 会变，后续用返回的 `new_block_id`）。
+3. **落库**：`feishu-cli doc htmlbox create <doc_id> --html-file ~/Documents/agent-work/feishu/x.html`。
+4. **改图**：`feishu-cli doc htmlbox update <doc_id> <block_id> --html-file ~/Documents/agent-work/feishu/x2.html`（block_id 会变，后续用返回的 `new_block_id`）。
 
 ## 命令速记
 
