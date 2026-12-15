@@ -1,5 +1,7 @@
 # 节点 Schema
 
+> 临时文件目录：`~/Documents/agent-work/feishu/`（先执行 `mkdir -p ~/Documents/agent-work/feishu`）。不要把中间文件写到系统临时目录。
+
 feishu-cli 使用飞书 OpenAPI 原生 JSON 格式，所有节点通过绝对坐标定位。
 
 ## 节点类型总览
@@ -356,7 +358,7 @@ feishu-cli 使用绝对坐标，没有自动布局引擎。所有节点必须手
 
 ```bash
 # shapes.json
-cat > /tmp/shapes.json << 'EOF'
+cat > ~/Documents/agent-work/feishu/shapes.json << 'EOF'
 [
   {"type":"composite_shape","x":100,"y":100,"width":160,"height":40,
    "composite_shape":{"type":"round_rect"},
@@ -370,11 +372,11 @@ cat > /tmp/shapes.json << 'EOF'
    "z_index":10}
 ]
 EOF
-feishu-cli board create-notes $BOARD_ID /tmp/shapes.json -o json
+feishu-cli board create-notes $BOARD_ID ~/Documents/agent-work/feishu/shapes.json -o json
 # → 返回 node_ids: ["o1:1", "o1:2"]
 
 # connector.json
-cat > /tmp/connector.json << 'EOF'
+cat > ~/Documents/agent-work/feishu/connector.json << 'EOF'
 [
   {"type":"connector","width":1,"height":1,"z_index":50,
    "connector":{"shape":"polyline",
@@ -383,5 +385,5 @@ cat > /tmp/connector.json << 'EOF'
    "style":{"border_color":"#BBBFC4","border_opacity":100,"border_style":"solid","border_width":"narrow"}}
 ]
 EOF
-feishu-cli board create-notes $BOARD_ID /tmp/connector.json -o json
+feishu-cli board create-notes $BOARD_ID ~/Documents/agent-work/feishu/connector.json -o json
 ```

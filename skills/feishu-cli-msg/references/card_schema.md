@@ -1,5 +1,7 @@
 # 卡片消息发送与历史排障
 
+> 临时文件目录：`~/Documents/agent-work/feishu/`（先执行 `mkdir -p ~/Documents/agent-work/feishu`）。不要把中间文件写到系统临时目录。
+
 飞书卡片消息（interactive）是最灵活的消息类型，支持丰富的布局和交互组件。本文档只维护 `msg send` 侧的发送格式、`template_id` / `card_id` 用法和历史排障。新增卡片 JSON 的设计与模板请使用 `../feishu-cli-card/SKILL.md`。
 
 ## 三种发送方式
@@ -404,7 +406,7 @@ feishu-cli msg send \
   --receive-id-type email \
   --receive-id user@example.com \
   --msg-type interactive \
-  --content-file /tmp/my-card.json
+  --content-file ~/Documents/agent-work/feishu/my-card.json
 ```
 
 最小 v2 结构如下，仅用于理解 `content-file` 里应该放什么：
@@ -432,7 +434,7 @@ feishu-cli msg send \
 
 ```bash
 # 将 v2 卡片 JSON 写入文件
-cat > /tmp/card.json << 'CARD_EOF'
+cat > ~/Documents/agent-work/feishu/card.json << 'CARD_EOF'
 {
   "schema": "2.0",
   "config": {"update_multi": true, "width_mode": "fill"},
@@ -455,13 +457,13 @@ feishu-cli msg send \
   --receive-id-type email \
   --receive-id user@example.com \
   --msg-type interactive \
-  --content-file /tmp/card.json
+  --content-file ~/Documents/agent-work/feishu/card.json
 ```
 
 ### 使用 template_id
 
 ```bash
-cat > /tmp/tpl.json << 'EOF'
+cat > ~/Documents/agent-work/feishu/tpl.json << 'EOF'
 {
   "type": "template",
   "data": {
@@ -479,7 +481,7 @@ feishu-cli msg send \
   --receive-id-type email \
   --receive-id user@example.com \
   --msg-type interactive \
-  --content-file /tmp/tpl.json
+  --content-file ~/Documents/agent-work/feishu/tpl.json
 ```
 
 ### 内联 JSON 发送简单卡片

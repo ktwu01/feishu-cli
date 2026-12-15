@@ -12,6 +12,8 @@ allowed-tools: Bash(feishu-cli doc:*), Bash(feishu-cli perm:*), Bash(feishu-cli 
 
 # 飞书文档写入
 
+> 临时文件目录：`~/Documents/agent-work/feishu/`（先执行 `mkdir -p ~/Documents/agent-work/feishu`）。不要把中间文件写到系统临时目录。
+
 本技能负责创建和编辑飞书 docx。Markdown 文件导入创建文档也可直接用 `feishu-cli-import`；只读/导出走 `feishu-cli-read` / `feishu-cli-export`。
 
 ## 新建文档
@@ -36,13 +38,13 @@ feishu-cli doc create --title "文档标题" --output json
 ## 用 Markdown 创建文档
 
 ```bash
-feishu-cli doc import /tmp/doc.md --title "标题" --upload-images
+feishu-cli doc import ~/Documents/agent-work/feishu/doc.md --title "标题" --upload-images
 ```
 
 写入临时 Markdown 后先做编码检查：
 
 ```bash
-python3 -c "d=open('/tmp/doc.md','rb').read(); assert b'\xef\xbf\xbd' not in d; d.decode('utf-8')"
+python3 -c "d=open('$HOME/Documents/agent-work/feishu/doc.md','rb').read(); assert b'\xef\xbf\xbd' not in d; d.decode('utf-8')"
 ```
 
 `doc import` 已在 CLI 内校验非法 UTF-8 和 U+FFFD，但生成阶段仍建议先检查，避免把乱码写入云文档。
@@ -66,7 +68,7 @@ python3 -c "d=open('/tmp/doc.md','rb').read(); assert b'\xef\xbf\xbd' not in d; 
 # 按标题替换章节
 feishu-cli doc content-update <document_id> --mode replace_range \
   --selection-by-title "## 旧章节" \
-  --markdown-file /tmp/new-section.md
+  --markdown-file ~/Documents/agent-work/feishu/new-section.md
 
 # 在章节后插入
 feishu-cli doc content-update <document_id> --mode insert_after \
@@ -75,15 +77,15 @@ feishu-cli doc content-update <document_id> --mode insert_after \
 
 # 追加到末尾
 feishu-cli doc content-update <document_id> --mode append \
-  --markdown-file /tmp/append.md
+  --markdown-file ~/Documents/agent-work/feishu/append.md
 
 # 完全覆盖
 feishu-cli doc content-update <document_id> --mode overwrite \
-  --markdown-file /tmp/full.md
+  --markdown-file ~/Documents/agent-work/feishu/full.md
 
 # 控制 Markdown 表格列宽（默认按内容启发式自动计算）
 feishu-cli doc content-update <document_id> --mode append \
-  --markdown-file /tmp/with-table.md \
+  --markdown-file ~/Documents/agent-work/feishu/with-table.md \
   --table-column-width 80,200,*,120
 ```
 
@@ -97,7 +99,7 @@ feishu-cli doc content-update <document_id> --mode append \
 
 ```bash
 feishu-cli doc content-update <document_id> --mode append \
-  --markdown-file /tmp/with-image.md \
+  --markdown-file ~/Documents/agent-work/feishu/with-image.md \
   --upload-images
 ```
 

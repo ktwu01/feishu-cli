@@ -1,5 +1,7 @@
 # SVG → 飞书原生节点完整工作流
 
+> 临时文件目录：`~/Documents/agent-work/feishu/`（先执行 `mkdir -p ~/Documents/agent-work/feishu`）。不要把中间文件写到系统临时目录。
+
 把一张 SVG 翻译成 N 个独立的飞书画板节点，让**每个矢量元素都可以单独点击编辑**。本文档解释为什么这是首选路径、5 步标准流程是什么、SVG 元素到飞书节点的映射规则，以及性能边界。
 
 适用场景：飞轮 / 鱼骨 / 路线图 / Dashboard / 海报 / Mobile UI / 户型图 / 地铁图 / 插画 / 周期表 / 机芯 / 赛博朋克 / 任意 AI 设计图。
@@ -304,7 +306,7 @@ whiteboard-cli 的翻译规则（实测整理）：
 - [ ] **节点数对**：`board nodes <id> | jq '.data.nodes | length'` 接近 nodes.json
 - [ ] **z_index 最小是大背景**：参考 `pitfalls.md` Step 2
 - [ ] **无 viewBox 溢出**：`max(x+w) ≤ viewBox_w`
-- [ ] **缩略图主要元素都在**：`board image <id> /tmp/check.png` 后看
+- [ ] **缩略图主要元素都在**：`board image <id> ~/Documents/agent-work/feishu/check.png` 后看
 - [ ] **lint 质量分 ≥ 0.85**：`board lint <id>`
 
 如其中任何一项不通过，回到 `pitfalls.md` 排障。

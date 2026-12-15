@@ -1,5 +1,7 @@
 # 消息 content 结构体参考
 
+> 临时文件目录：`~/Documents/agent-work/feishu/`（先执行 `mkdir -p ~/Documents/agent-work/feishu`）。不要把中间文件写到系统临时目录。
+
 ## 通用规则
 
 - `content` 字段是 **JSON 字符串**，不是 JSON 对象
@@ -135,7 +137,7 @@ feishu-cli msg send --receive-id-type email --receive-id user@example.com \
 
 ```bash
 # 创建 JSON 文件后发送
-cat > /tmp/post.json << 'EOF'
+cat > ~/Documents/agent-work/feishu/post.json << 'EOF'
 {
   "zh_cn": {
     "title": "部署通知",
@@ -148,7 +150,7 @@ EOF
 
 feishu-cli msg send \
   --receive-id-type email --receive-id user@example.com \
-  --msg-type post --content-file /tmp/post.json
+  --msg-type post --content-file ~/Documents/agent-work/feishu/post.json
 ```
 
 ---
@@ -348,7 +350,7 @@ feishu-cli msg send \
 
 ```bash
 # 协议层示例（需自行通过 OpenAPI 调用）：
-cat > /tmp/system.json << 'EOF'
+cat > ~/Documents/agent-work/feishu/system.json << 'EOF'
 {
   "type": "divider",
   "params": {
@@ -360,5 +362,5 @@ cat > /tmp/system.json << 'EOF'
   "options": {"need_rollup": true}
 }
 EOF
-# 用 curl 调 /open-apis/im/v1/messages，msg_type=system，content=$(cat /tmp/system.json)
+# 用 curl 调 /open-apis/im/v1/messages，msg_type=system，content=$(cat ~/Documents/agent-work/feishu/system.json)
 ```

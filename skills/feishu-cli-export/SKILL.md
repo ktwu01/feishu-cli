@@ -12,6 +12,8 @@ allowed-tools: Bash(feishu-cli doc:*), Bash(feishu-cli wiki:*), Bash(feishu-cli 
 
 # 飞书导出
 
+> 临时文件目录：`~/Documents/agent-work/feishu/`（先执行 `mkdir -p ~/Documents/agent-work/feishu`）。不要把中间文件写到系统临时目录。
+
 把飞书内容导出成本地文件。读文档到 Markdown 也可以用 `feishu-cli-read`；本技能更偏“落盘/下载素材/导出文件格式”。
 
 ## 路由
@@ -29,13 +31,13 @@ allowed-tools: Bash(feishu-cli doc:*), Bash(feishu-cli wiki:*), Bash(feishu-cli 
 
 ```bash
 # 普通文档
-feishu-cli doc export <document_id> --output /tmp/doc.md
+feishu-cli doc export <document_id> --output ~/Documents/agent-work/feishu/doc.md
 
 # 知识库节点
-feishu-cli wiki export <node_token_or_url> --output /tmp/wiki.md
+feishu-cli wiki export <node_token_or_url> --output ~/Documents/agent-work/feishu/wiki.md
 
 # 普通电子表格
-feishu-cli sheet export <spreadsheet_token_or_url> --format markdown -o /tmp/sheet.md
+feishu-cli sheet export <spreadsheet_token_or_url> --format markdown -o ~/Documents/agent-work/feishu/sheet.md
 ```
 
 CLI 默认输出行为不同，skill 执行时建议显式传输出路径：
@@ -43,16 +45,16 @@ CLI 默认输出行为不同，skill 执行时建议显式传输出路径：
 | 命令 | 未传输出路径时 |
 |---|---|
 | `doc export` | 打印到 stdout |
-| `wiki export` | 保存到 `/tmp/<title>.md` |
+| `wiki export` | 保存到 `~/Documents/agent-work/feishu/<title>.md` |
 | `sheet export` | 保存为 `<spreadsheet_token>.<format>` |
 
 ## doc export 专属参数
 
 ```bash
 feishu-cli doc export <document_id> \
-  --output /tmp/doc.md \
+  --output ~/Documents/agent-work/feishu/doc.md \
   --download-images \
-  --assets-dir /tmp/assets \
+  --assets-dir ~/Documents/agent-work/feishu/assets \
   --front-matter \
   --highlight \
   --expand-mentions \
@@ -74,13 +76,13 @@ feishu-cli doc export <document_id> \
 
 ```bash
 # 导出所有可见工作表
-feishu-cli sheet export <token_or_url> --format markdown -o /tmp/sheet.md
+feishu-cli sheet export <token_or_url> --format markdown -o ~/Documents/agent-work/feishu/sheet.md
 
 # CSV 必须指定 sheet-id
-feishu-cli sheet export <token_or_url> --format csv --sheet-id <sheet_id> -o /tmp/sheet.csv
+feishu-cli sheet export <token_or_url> --format csv --sheet-id <sheet_id> -o ~/Documents/agent-work/feishu/sheet.csv
 
 # 超大表格 / 慢轮询：调高重试次数（每次间隔 5s）
-feishu-cli sheet export <token_or_url> -o /tmp/big.xlsx --max-retries 60
+feishu-cli sheet export <token_or_url> -o ~/Documents/agent-work/feishu/big.xlsx --max-retries 60
 ```
 
 | 参数 | 说明 | 默认 |
@@ -95,9 +97,9 @@ Markdown 输出会按工作表生成标题和表格。大表格用于阅读场�
 ## 文件格式导出
 
 ```bash
-feishu-cli doc export-file <doc_token> --type pdf -o /tmp/report.pdf
-feishu-cli doc export-file <doc_token> --type docx -o /tmp/report.docx
-feishu-cli doc export-file <sheet_token> --doc-type sheet --type xlsx -o /tmp/report.xlsx
+feishu-cli doc export-file <doc_token> --type pdf -o ~/Documents/agent-work/feishu/report.pdf
+feishu-cli doc export-file <doc_token> --type docx -o ~/Documents/agent-work/feishu/report.docx
+feishu-cli doc export-file <sheet_token> --doc-type sheet --type xlsx -o ~/Documents/agent-work/feishu/report.xlsx
 ```
 
 | 参数 | 说明 | 默认 |

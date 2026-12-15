@@ -14,6 +14,8 @@ allowed-tools: Bash(feishu-cli api:*), Bash(feishu-cli schema:*), Read
 
 # 飞书 OpenAPI 裸调技能
 
+> 临时文件目录：`~/Documents/agent-work/feishu/`（先执行 `mkdir -p ~/Documents/agent-work/feishu`）。不要把中间文件写到系统临时目录。
+
 `feishu-cli api` 直接调用任意飞书 OpenAPI 接口，覆盖尚未封装成专用命令的接口。是单工具栈下替代 `lark-cli api` 的兜底能力。
 
 > **feishu-cli**：如尚未安装，请前往 [riba2534/feishu-cli](https://github.com/riba2534/feishu-cli) 获取安装方式。
@@ -73,7 +75,7 @@ feishu-cli api POST /open-apis/im/v1/messages \
 feishu-cli api POST /open-apis/bitable/v1/apps/xxx/tables --data-file body.json
 
 # 下载二进制到文件
-feishu-cli api GET /open-apis/drive/v1/medias/<token>/download -o /tmp/file.bin
+feishu-cli api GET /open-apis/drive/v1/medias/<token>/download -o ~/Documents/agent-work/feishu/file.bin
 
 # 强制用户身份（访问用户私有资源）
 feishu-cli api GET /open-apis/calendar/v4/calendars --as user

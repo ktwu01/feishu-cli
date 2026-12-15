@@ -9,7 +9,7 @@ description: >-
   "带折叠面板的消息"、"飞书卡片"、"Lark card"、"构造卡片"时使用。
   即使用户只说"发个消息告诉 XX"，只要内容有结构（多字段 / 多链接 / 图表 / 状态），
   都应优先用本技能构造卡片而非纯文本。
-  构造出的 JSON 写入 /tmp/<name>-card.json，随后交给 feishu-cli-msg 用
+  构造出的 JSON 写入 ~/Documents/agent-work/feishu/<name>-card.json，随后交给 feishu-cli-msg 用
   --msg-type interactive 发送（msg 使用 App Token，无需 auth login）。
 argument-hint: <场景描述>
 user-invocable: true
@@ -18,7 +18,9 @@ allowed-tools: Bash(feishu-cli msg:*), Bash(feishu-cli media:*), Read, Write
 
 # 飞书 V2 卡片构造技能
 
-> **职责**：把用户的意图 → 构造出视觉丰富的 **v2** 卡片 JSON，写入 `/tmp/<name>-card.json`，
+> 临时文件目录：`~/Documents/agent-work/feishu/`（先执行 `mkdir -p ~/Documents/agent-work/feishu`）。不要把中间文件写到系统临时目录。
+
+> **职责**：把用户的意图 → 构造出视觉丰富的 **v2** 卡片 JSON，写入 `~/Documents/agent-work/feishu/<name>-card.json`，
 > 再交给 `feishu-cli msg send --msg-type interactive --content-file` 发送。
 >
 > **只做 v2**：所有输出必须以 `"schema": "2.0"` 开头，用 `body` 包裹 elements。
@@ -78,16 +80,16 @@ allowed-tools: Bash(feishu-cli msg:*), Bash(feishu-cli media:*), Read, Write
 2. **填内容**：替换所有 `__PLACEHOLDER__` 标记位（标题、字段值、URL、数据、人员 ID）
 3. **选配色**：`header.template` 按场景挑（参见 `references/design.md` 配色矩阵），markdown 内 `<font>` 强调色不超过 3 种
 4. **校验**：
-   - `python -m json.tool /tmp/xxx-card.json` 过 JSON 解析
+   - `python -m json.tool ~/Documents/agent-work/feishu/xxx-card.json` 过 JSON 解析
    - 检查无 v2 禁用字段（见第 6 节禁区）
-5. **落盘**：Write 到 `/tmp/<name>-card.json`（复用已有路径避免污染）
+5. **落盘**：Write 到 `~/Documents/agent-work/feishu/<name>-card.json`（复用已有路径避免污染）
 6. **发送**：
    ```bash
    feishu-cli msg send \
      --receive-id-type email \
      --receive-id user@example.com \
      --msg-type interactive \
-     --content-file /tmp/<name>-card.json
+     --content-file ~/Documents/agent-work/feishu/<name>-card.json
    ```
    成功返回 `message_id: om_xxx`。
 
@@ -260,15 +262,15 @@ feishu-cli msg send \
   --receive-id-type email \
   --receive-id user@example.com \
   --msg-type interactive \
-  --content-file /tmp/my-card.json
+  --content-file ~/Documents/agent-work/feishu/my-card.json
 
 # 方式 2：发群
 feishu-cli msg send --receive-id-type chat_id --receive-id oc_xxx \
-  --msg-type interactive --content-file /tmp/my-card.json
+  --msg-type interactive --content-file ~/Documents/agent-work/feishu/my-card.json
 
 # 方式 3：带本地图片（--upload-images 自动上传 markdown 里的 ./img.png）
 feishu-cli msg send --receive-id-type email --receive-id ... \
-  --msg-type interactive --content-file /tmp/my-card.json --upload-images
+  --msg-type interactive --content-file ~/Documents/agent-work/feishu/my-card.json --upload-images
 ```
 
 **发送成功标志**：返回 `消息 ID: om_xxxxx`。如果报 `content format error` 或 `invalid element`，
